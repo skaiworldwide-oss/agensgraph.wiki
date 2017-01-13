@@ -24,7 +24,7 @@ Welcome to the agens-graph wiki!
  * Support Disable index / Reindex
  * Contrib/Extension
    * Pg_prewarm, pg_hintplan
-   * Hadoop FDW
+    * Hadoop FDW
 
 ## 0.9 beta version (2016-10-31)
 * Graph object create and manage
