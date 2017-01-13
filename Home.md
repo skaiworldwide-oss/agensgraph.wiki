@@ -6,7 +6,7 @@ Welcome to the agens-graph wiki!
 * Enhance performance
  * Cypher query
    * Remove unnecessary joins
-   * Delay vertex joins
+    * Delay vertex joins
  * Create/Set/Remove performance improvement
  * Reduce the size of graphid
 * Cypher implementation
@@ -23,8 +23,8 @@ Welcome to the agens-graph wiki!
   * \dG, \dGl, \dGv, \dGe
  * Support Disable index / Reindex
  * Contrib/Extension
-  * Pg_prewarm, pg_hintplan
-
+   * Pg_prewarm, pg_hintplan
+   * Hadoop FDW
 
 ## 0.9 beta version (2016-10-31)
 * Graph object create and manage
