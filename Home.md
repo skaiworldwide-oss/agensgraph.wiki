@@ -13,9 +13,6 @@ Welcome to the agens-graph wiki!
  * ShortestPath()
  * AllShortestPath()
  * Variable length relationship(VLR) query
- * MERGE clause
- * WITH clause
- * List comprehension (reduce)
  * UNIQUE property index
 * Minor
  * Log output 
@@ -24,7 +21,6 @@ Welcome to the agens-graph wiki!
  * Support Disable index / Reindex
  * Contrib/Extension
    * Pg_prewarm, pg_hintplan
-    * Hadoop FDW
 
 ## 0.9 beta version (2016-10-31)
 * Graph object create and manage
