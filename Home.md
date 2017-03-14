@@ -1,4 +1,4 @@
-Welcome to the agens-graph wiki!
+Welcome to the AgensGraph wiki!
 
 # AgensGraph Release Note
 
