@@ -1,0 +1,12 @@
+Release notes links for AgensGraph Major Releases
+### [AgensGraph 2.15](https://github.com/skaiworldwide-oss/agensgraph/releases/tag/v2.15.0)(2025-04-04)
+### [AgensGraph 2.14](https://github.com/skaiworldwide-oss/agensgraph/releases/tag/v2.14.1)(2025-01-16)
+### [AgensGraph 2.13](https://github.com/skaiworldwide-oss/agensgraph/releases/tag/v2.13.0)(2022-11-10)
+### [AgensGraph 2.12](https://github.com/skaiworldwide-oss/agensgraph/releases/tag/v2.12.0)(2022-01-08)
+### [AgensGraph 2.5](https://github.com/skaiworldwide-oss/agensgraph/releases/tag/v2.5.0)(2021-10-06)
+### [AgensGraph 2.1](https://github.com/skaiworldwide-oss/agensgraph/releases/tag/v2.1.0)(2019-01-17)
+### [AgensGraph 2.0](https://github.com/skaiworldwide-oss/agensgraph/releases/tag/v2.0.0)(2018-09-19)
+### [AgensGraph 1.3](https://github.com/skaiworldwide-oss/agensgraph/releases/tag/v1.3.0)(2017-12-14)
+### [AgensGraph 1.2](https://github.com/skaiworldwide-oss/agensgraph/releases/tag/v1.2.0)(2017-08-22)
+### [AgensGraph 1.1](https://github.com/skaiworldwide-oss/agensgraph/releases/tag/v1.1.0)(2017-03-16)
+### [AgensGraph 1.0](https://github.com/skaiworldwide-oss/agensgraph/releases/tag/v1.0.0)(2017-01-15)
