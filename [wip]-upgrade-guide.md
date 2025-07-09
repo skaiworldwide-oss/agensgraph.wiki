@@ -15,14 +15,14 @@ Change the `graph_name` and `label_name`.
 
 `ALTER TABLE graph_name.label_name ALTER COLUMN properties SET DEFAULT jsonb_build_object();`
 
-```sql
+```SQL
 postgres=# ALTER TABLE sp.old_vlabel ALTER COLUMN properties SET DEFAULT jsonb_build_object();
 ALTER TABLE
 ```
 ## For all labels in the graph
 Change the `graph_name`.
 
-```
+```PLpgSQL
 DO $$
 DECLARE
     rec RECORD;
@@ -38,7 +38,7 @@ END;
 $$;
 ```
 
-```
+```SQL
 NOTICE:  Executing: ALTER TABLE sp.ag_edge ALTER COLUMN properties SET DEFAULT jsonb_build_object();
 NOTICE:  Executing: ALTER TABLE sp.ag_vertex ALTER COLUMN properties SET DEFAULT jsonb_build_object();
 NOTICE:  Executing: ALTER TABLE sp.knows ALTER COLUMN properties SET DEFAULT jsonb_build_object();
