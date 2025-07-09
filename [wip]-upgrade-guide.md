@@ -1,15 +1,15 @@
 # Upgrade guide for agensgraph
 
 There are two strategy for upgrade.   
-They also have pros and cons, So you can choose the strategy based on your envionment.
+
 1. Upgrade the binary with its cluster data.
 2. Use the newer binary, restore the cluster data.
 
+They also have pros and cons, So you can choose the strategy based on your envionment.
 
 ## Binary Upgrade
 
-This is an example for how to use `pg_upgrade`.   
-So If you're using the database already, you can skip the first few procedures.
+This is an example for how to use `pg_upgrade`.
 
 1. Set the old and new binary path. Normally, the path has subdirectory named **bin**
 ```
@@ -73,8 +73,11 @@ $NEW_TARGET_BIN/pg_upgrade -b $OLD_TARGET_BIN -B $NEW_TARGET_BIN -d $OLD_TARGET_
 $NEW_TARGET_BIN/ag_ctl -D $NEW_TARGET_DATADIR -l logfile start
 ```
 
-
 ## Dump & Restore
+
+This is an example for how to use `pg_dump` and `pg_restore`.
+
+
 
 
 ---
