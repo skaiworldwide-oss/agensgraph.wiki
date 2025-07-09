@@ -1,7 +1,4 @@
-
-
-
-# Upgrade guide for agensgraph
+# Upgrade guidance for agensgraph
 
 There are two strategy for upgrade.   
 
@@ -137,9 +134,6 @@ $NEW_TARGET_BIN/ag_ctl -D $NEW_TARGET_DATADIR -l logfile start
 $NEW_TARGET_BIN/pg_restore -d postgres -F c old.dump
 ```
 
-
----
-
 # Workaround
 
 For the user who cannot use the new builds.  
@@ -181,4 +175,13 @@ NOTICE:  Executing: ALTER TABLE sp.old_elabel ALTER COLUMN properties SET DEFAUL
 NOTICE:  Executing: ALTER TABLE sp.old_vlabel ALTER COLUMN properties SET DEFAULT jsonb_build_object();
 NOTICE:  Executing: ALTER TABLE sp.person ALTER COLUMN properties SET DEFAULT jsonb_build_object();
 ```
+
+# See also
+
+Some links might be helpful to your tasks...
+
+https://www.postgresql.org/docs/current/pgupgrade.html   
+https://www.postgresql.org/docs/current/app-pgdump.html   
+https://www.postgresql.org/docs/current/app-pg-dumpall.html   
+https://www.postgresql.org/docs/current/app-pgrestore.html   
 
