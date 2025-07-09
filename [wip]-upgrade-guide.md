@@ -1,13 +1,55 @@
 # Upgrade guide for agensgraph
 
+There are two strategy for upgrade.   
+They also have pros and cons, So you can choose the strategy based on your envionment.
+1. Upgrade the binary with its cluster data.
+2. Use the newer binary, restore the cluster data.
 
 
+## Binary Upgrade
 
+This is an example for how to use `pg_upgrade`.   
+So If you're using the database already, you can skip the first few procedures.
+
+1. Set the old and new binary path. Normally, the path has subdirectory named **bin**
+```
+OLD_TARGET_DIR=$(pwd)/build_2_14
+NEW_TARGET_DIR=$(pwd)/build_2_16
+```
+
+2. Set the relevant environment variable. In this example, two directories(**OLD_TARGET_DATADIR**, **NEW_TARGET_DATADIR**) will be the data cluster. 
+```
+OLD_TARGET_LIB=$OLD_TARGET_DIR/lib
+OLD_TARGET_BIN=$OLD_TARGET_DIR/bin
+OLD_TARGET_DATADIR=$(pwd)/old
+
+NEW_TARGET_LIB=$NEW_TARGET_DIR/lib
+NEW_TARGET_BIN=$NEW_TARGET_DIR/bin
+NEW_TARGET_DATADIR=$(pwd)/new
+```
+
+3. (Optional) If you got an error related to the `.so` file, considerate this.
+```
+export LD_LIBRARY_PATH=$OLD_TARGET_LIB
+```
+
+4. old server initdb
+```
+$OLD_TARGET_BIN/initdb -D $OLD_TARGET_DATADIR
+```
+
+5. start old server
+$OLD_TARGET_BIN/ag_ctl -D $OLD_TARGET_DATADIR -l logfile start
+
+
+## Dump & Restore
+
+
+---
 
 # Workaround
 
-For the user who cannot use the new builds.
-
+For the user who cannot use the new builds.  
 This workaround make user can use `pg_upgrade` or `pg_dump` & `pg_restore` without new binary.
 
 ## For a single label
