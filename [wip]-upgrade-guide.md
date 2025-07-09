@@ -1,7 +1,14 @@
+# Upgrade guide for agensgraph
+
+
+
+
+
 # Workaround
 
 For the user who cannot use the new builds.
-This workaround make user can use pg_upgrade or dump & restore without new binary.
+
+This workaround make user can use `pg_upgrade` or `pg_dump` & `pg_restore` without new binary.
 
 ## For a single label
 Change the `graph_name` and `label_name`.
