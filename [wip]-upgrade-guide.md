@@ -155,7 +155,7 @@ postgres=# ALTER TABLE sp.old_vlabel ALTER COLUMN properties SET DEFAULT jsonb_b
 ALTER TABLE
 ```
 ## For all labels in the graph
-Change the `graph_name`.
+Simply, change the `graph_name` to your graph.
 
 ```PLpgSQL
 DO $$
