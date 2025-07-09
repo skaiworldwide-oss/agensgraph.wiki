@@ -1,15 +1,18 @@
+
+
+
 # Upgrade guide for agensgraph
 
 There are two strategy for upgrade.   
 
 1. Upgrade the binary with its cluster data.
-2. Use the newer binary, restore the cluster data.
+2. Use the newer binary, restore the cluster data by dump file.
 
 They also have pros and cons, So you can choose the strategy based on your envionment.
 
 ## Binary Upgrade
 
-This is an example for how to use `pg_upgrade`.
+This is an minimal example for how to use `pg_upgrade`.
 
 1. Set the old and new binary path. Normally, the path has subdirectory named **bin**
 ```
@@ -53,12 +56,12 @@ $NEW_TARGET_BIN/initdb -D $NEW_TARGET_DATADIR
 $OLD_TARGET_BIN/pg_ctl -D $OLD_TARGET_DATADIR -l logfile stop
 ```
 
-8. Do pg_upgrade with --check flag
+8. Check `pg_upgrade` with --check flag
 ```
 $NEW_TARGET_BIN/pg_upgrade --check -b $OLD_TARGET_BIN -B $NEW_TARGET_BIN -d $OLD_TARGET_DATADIR -D $NEW_TARGET_DATADIR
 ```
 
-9. Do actual pg_upgrade
+9. Do `pg_upgrade`
 ```
 $NEW_TARGET_BIN/pg_upgrade -b $OLD_TARGET_BIN -B $NEW_TARGET_BIN -d $OLD_TARGET_DATADIR -D $NEW_TARGET_DATADIR
 ```
@@ -75,9 +78,64 @@ $NEW_TARGET_BIN/ag_ctl -D $NEW_TARGET_DATADIR -l logfile start
 
 ## Dump & Restore
 
-This is an example for how to use `pg_dump` and `pg_restore`.
+This is an minimal example for how to use `pg_dump` and `pg_restore`.
 
+1. Set the old and new binary path. Normally, the path has subdirectory named **bin**
+```
+OLD_TARGET_DIR=$(pwd)/build_2_14
+NEW_TARGET_DIR=$(pwd)/build_2_16
+```
 
+2. Set the relevant environment variable. In this example, two directories(**OLD_TARGET_DATADIR**, **NEW_TARGET_DATADIR**) will be the data cluster. 
+```
+OLD_TARGET_LIB=$OLD_TARGET_DIR/lib
+OLD_TARGET_BIN=$OLD_TARGET_DIR/bin
+OLD_TARGET_DATADIR=$(pwd)/old
+
+NEW_TARGET_LIB=$NEW_TARGET_DIR/lib
+NEW_TARGET_BIN=$NEW_TARGET_DIR/bin
+NEW_TARGET_DATADIR=$(pwd)/new
+```
+
+3. (Optional) If you got an error related to the `.so` file, considerate this.
+```
+export LD_LIBRARY_PATH=$OLD_TARGET_LIB
+```
+
+4. Old server initdb
+```
+$OLD_TARGET_BIN/initdb -D $OLD_TARGET_DATADIR
+```
+
+5. Start the old server
+```
+$OLD_TARGET_BIN/ag_ctl -D $OLD_TARGET_DATADIR -l logfile start
+```
+
+6. Run `pg_dump`
+```
+$OLD_TARGET_BIN/pg_dump -d postgres -F c -n sp -f old.dump
+```
+
+7. New server initdb
+```
+$NEW_TARGET_BIN/initdb -D $NEW_TARGET_DATADIR
+```
+
+8. Shutdown old server
+```
+$OLD_TARGET_BIN/pg_ctl -D $OLD_TARGET_DATADIR -l logfile stop
+```
+
+9. Start new server
+```
+$NEW_TARGET_BIN/ag_ctl -D $NEW_TARGET_DATADIR -l logfile start
+```
+
+10. Do `pg_resore`
+```
+$NEW_TARGET_BIN/pg_restore -d postgres -F c old.dump
+```
 
 
 ---
