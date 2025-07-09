@@ -33,13 +33,45 @@ NEW_TARGET_DATADIR=$(pwd)/new
 export LD_LIBRARY_PATH=$OLD_TARGET_LIB
 ```
 
-4. old server initdb
+4. Old server initdb
 ```
 $OLD_TARGET_BIN/initdb -D $OLD_TARGET_DATADIR
 ```
 
-5. start old server
+5. Start the old server
+```
 $OLD_TARGET_BIN/ag_ctl -D $OLD_TARGET_DATADIR -l logfile start
+```
+
+6. New server initdb
+```
+$NEW_TARGET_BIN/initdb -D $NEW_TARGET_DATADIR
+```
+
+7. shutdown old server
+```
+$OLD_TARGET_BIN/pg_ctl -D $OLD_TARGET_DATADIR -l logfile stop
+```
+
+8. Do pg_upgrade with --check flag
+```
+$NEW_TARGET_BIN/pg_upgrade --check -b $OLD_TARGET_BIN -B $NEW_TARGET_BIN -d $OLD_TARGET_DATADIR -D $NEW_TARGET_DATADIR
+```
+
+9. Do actual pg_upgrade
+```
+$NEW_TARGET_BIN/pg_upgrade -b $OLD_TARGET_BIN -B $NEW_TARGET_BIN -d $OLD_TARGET_DATADIR -D $NEW_TARGET_DATADIR
+```
+
+10. Execute delete script
+```
+./delete_old_cluster.sh
+```
+
+11. Start new server
+```
+$NEW_TARGET_BIN/ag_ctl -D $NEW_TARGET_DATADIR -l logfile start
+```
 
 
 ## Dump & Restore
