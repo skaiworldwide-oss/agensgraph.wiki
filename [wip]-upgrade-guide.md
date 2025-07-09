@@ -20,7 +20,7 @@ postgres=# ALTER TABLE sp.old_vlabel ALTER COLUMN properties SET DEFAULT jsonb_b
 ALTER TABLE
 ```
 ## For all labels in the graph
-Change the graph_name. `graph_name`.
+Change the `graph_name`.
 
 ```
 DO $$
@@ -37,3 +37,13 @@ BEGIN
 END;
 $$;
 ```
+
+```
+NOTICE:  Executing: ALTER TABLE sp.ag_edge ALTER COLUMN properties SET DEFAULT jsonb_build_object();
+NOTICE:  Executing: ALTER TABLE sp.ag_vertex ALTER COLUMN properties SET DEFAULT jsonb_build_object();
+NOTICE:  Executing: ALTER TABLE sp.knows ALTER COLUMN properties SET DEFAULT jsonb_build_object();
+NOTICE:  Executing: ALTER TABLE sp.old_elabel ALTER COLUMN properties SET DEFAULT jsonb_build_object();
+NOTICE:  Executing: ALTER TABLE sp.old_vlabel ALTER COLUMN properties SET DEFAULT jsonb_build_object();
+NOTICE:  Executing: ALTER TABLE sp.person ALTER COLUMN properties SET DEFAULT jsonb_build_object();
+```
+
